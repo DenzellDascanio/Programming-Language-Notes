@@ -1,0 +1,667 @@
+-Learning Javascript
+	-Development useful for:
+		-front-end applications (visuals and objects, in the user's browser)
+			-libraries/frameworks used with front-end:
+				-REACT
+					-most popular
+				-ANGULAR
+				-VUE
+				-SVELTE
+				-EMBERJS
+		-back-end (Behind the Scenes kind-of code, similar to running Python)
+			-NodeJS is a Javascript runtime (library) that allows it to run outside of a browser
+			-EXPRESS is another library/framework that's used for back-end
+				-takes away some of the programming details that may not be neccessary to focus on while developing a programming
+		-mobile applications (depending on OS system too) (apps for the app store)
+			-use of REACT NATIVE library (need to learn REACT as well to use)
+				-most easiest and popular
+			-other libraries:
+				-IONIC
+				-NATIVE SCRIPT
+		-desktop applications (apps that can be downloaded on the computer and run)
+			-allows for opening up applications like Chrome or MS Word
+			-ELECTRON
+				-most popular technology/library/framework
+				-allows applications to be opened, installed, run, just like desktop applications
+				-Slack and Discord uses this
+	-anywhere where you can run code, you can run Javascript
+		-Javascript doesn't allow for full control over performance (tradeoff) as you can with C++ for example
+	-Vanilla JS
+		-term used to descibe using Javascript without using any external libraries
+	-Javascript is basically useful for application development and user-interactions in browsers
+	
+	-Comments in Javascript
+		-syntax
+			// this is an in-line comment
+			/* this is a 
+				multi-line comment */
+	-Datatypes
+		-undefined
+		-null
+		-boolean
+		-string
+		-symbol
+			-an immutable primitive value that is unique
+		-number
+		-objects
+			-can store key-value pairs
+	-Variables
+		-declare a variable using (3 ways)
+			1) var variable = datatypevalue;
+				-used throughout the whole program
+			2) let variable = datatypevalue;
+				-used within the scope of where it was declared
+			3) const variable
+				-a variable that can never change;
+		-you can set the datatype later (not like C++ where it needs to be declared immediately)
+	-all lines of code ends with a ";"
+		-i.e. // This is a commented line of code
+				var exampleVar = "But this is an example of a string variable on this line";
+		-not required all the time, but it's useful for clarity
+	-you can decalre and assign a variable at the same time or separately
+		-i.e. var a; // This is a declared variable
+			  a = 1; // This is an assigned variable
+			  var b = 2; //This is a declared and assigned variable
+	-console.log(a) allows you to see things (a) in the console
+		-it's like the Print(a) function in Python
+	-Capitolization matters > variables and functions are case-sensitive
+	-camelCase for variables
+		-lowercase for first word, the each next word is appended as first letter uppercased
+		-i.e. Camel Case as a variable is camelCase, big show box is bigShoeBox
+	-Arithmetic
+		> +, -, *, / symbols for add, subtract, multiply, and division
+		> it gives the simplest response of the return (for example, two floats divided evenly gives an integer)
+		> % for Remainder of two numbers
+			-this operator is often used to determine if a number is even or odd
+	-Incrementing
+		-you can do myVar = myVar + 1;
+		> or, as in C++, you can do myVar++ to index up by "1"
+	-Decementing
+		-same thing as incrementing but with "-" sign
+		> myVar = myVar - 1;
+		> or myVar--
+	-For augmented arithmetic, you can use a faster notation (as in Python) using "+=", "-=", "*=", "/=" operators
+		-i.e. a += 1 // adds 1 to a
+		-i.e. a -= 1 // subtracts 1 from a
+		-i.e. a *= 2 // multiplies 2 to a
+		-i.e. a /= 2 // divides a by 2
+	-nested quotation marks
+		-an escape character
+			> use of a \ in a string makes it so that the last character is no longer interpreted in the string
+			> varString = "I am a \"double quoted\" string inside \"double quotes"
+				> this prints out > "I am a "double quoted" string inside "double quotes""
+			> thus, the \" actually means " in Javascript
+		-another way to do this is starting the string with a single-quote, so the escape characters do not need to exist
+			> varString = '"I am a "double quoted" string inside "double quotes"'
+				> this prints out > "I am a "double quoted" string inside "double quotes""
+		-another way to do this is starting the string with a back-tick (`)
+			> varString = `"I am a "double quoted" string inside "double quotes"`
+				> this prints out > "I am a "double quoted" string inside "double quotes""
+	-escape sequences:
+		> \'	single quote
+		> \"	double quote
+		> \\	backslash
+		> \n	newline
+		> \r	carriage return
+		> \t	tab
+		> \b	backspace
+		> \f	form feed
+	-Concatenate strings
+		-with the "+" operator
+		-you can also concatenate with the += operator
+			> i.e. var a = "I am first. ";
+			> a += "I am second.";
+			> this returns "a" as > "I am first. I am second."
+		-you can "+" string variables with strings too (without additional functions)
+	-to find the length of a string, you can use the variable the use the "." operator to access its property
+		-this differs dramtically from Python and C++ and makes things simple without added functions or methods created
+		-i.e. varLength = var.length; // Will return the length of the variable "var"
+	-Finding specific characters using a index
+		-use of "[x]" at the end of a variable with the index "x" to as the position
+		> i.e. variable = "abc";
+			 > varLetter = variable[0]; // This will return "a"
+		-Javascript uses Zero-based indexing
+	-Arrays with the [] assignment > var thisArray = []
+		-you can have different data types in the same array
+		-you can nest arrays together (nested arrays, multi-dimensional arrays)
+			-this is actually a NxM matrix for the first order
+		-use bracket notation for arrays for indexing (just as you do with variables in Javascript)
+			-what's different with arrays vs strings, you CAN use the array index to modify the array
+				> i.e. var oneArray = [1, 2, 3];
+					 > oneArray[1] = 4; // This now means oneArray = [1, 4, 3]
+		-append arrays using the .push() method (appends to the end)
+			> i.e. var thisArray = ["a", "b", "c"];
+				 > thisArray.push("d"); // Now, "thisArray" is thisArray = ["a", "b", "c", "d"]
+		-append arrays using the .unshift() method (appends to the beginning)
+			> i.e. var thisArray = ["a", "b", "c"];
+				 > thisArray.unshift("aa"); // Now, "thisArray" is thisArray = ["aa", "a", "b"]
+		-remove items from arrays using the .pop() method (removes from end)
+			> i.e. var thisArray = ["a", "b", "c"];
+				 > removed = thisArray.pop(); // Now, "thisArray" is thisArray = ["a", "b"], notice this alone removes the last element in the array and the variable "removed" contains the popped value ("c")
+		-remove items from arrays using the .shift() method (removes from beginning)
+			> i.e. var thisArray = ["a", "b", "c"];
+				 > removed = thisArray.shift(); // Now, "thisArray" is thisArray = ["b", "c"], notice this alone removes the first element in the array and the variable "removed" contains the shifted value ("a")
+		-use a combination of these functions/methods to manipulate arrays
+	-Functions
+		-use:
+		> function myFunction(parameter1, param2) {
+		// Stuff here
+		return x
+		}
+		> to set up a function
+		-you start with the "function" declaration > then pass parameters or none, then {} to contain what the function does > the "return" keyword returns "x" here
+		-works like a typical function in Python
+		-return values from a function with the "return" keyword
+			-"return" is the last execution in a function, so if a function returns, nothing else is run if there is anything else
+		-you can return conditions/statements as well (conditions return a TRUE or FALSE, so this will be the return if next to the return keyword)
+		-Default Parameters
+			-you can set a default parameter so that if an arguement is not passed through, it will use a value of default
+				-i.e. > function increment(num, value = 1) {
+							return num + value;
+						};
+						increment(5, 2); // This will increment "5" by "2", returns "7"
+						increment(5); // This will increment "5" by "1" since the deafult value is "1", returns "6"
+		-Rest Operator
+			-let's you set a function to take in a varying number of arguements (varying parameter list)
+			-syntax: it's a "..." in the function parameter list followed by the variable passed in
+				-converts everything passed into the parameter into array items ("arg" in the example becomes an array)
+				-i.e. > function sum(...args) {
+							return args.reduce((a, b) => a + b, 0);
+						};
+						// Now you can place any # of arguments into "arg" (arg = (1, 2, 3), or even arg = (1, 2, 3, 4))
+	-Variables defined outside of functions have Global scope. In functions, the have Local scope.
+	-Booleans
+		-are "true" or "false"
+	-Equality operator
+		-syntax: == // Check to see if a condition is equal
+		-converts both ends of the operator to an equal type
+			-i.e. > 3 === 3 // Evaluates to True
+				  > 3 === '3' // Evaluates to True
+	-Strict equality operator
+		-syntax: === // Check to see if a condition is strictly equal
+		-does not convert both ends of the operator to an equal type
+			-i.e. > 3 === 3 // Evaluates to True
+				  > 3 === '3' // Evaluates to False
+	-Inequality operator
+		-syntax: != // Check to see if a condition is not equal
+			-i.e. > 2 != 3 // Evaluates to True
+	-Strict inequality operator
+		-syntax: !== // Check to see if a condition is strictly equal
+		-does not convert both ends of the operator to an equal type
+			-i.e. > 3 !== '3' // Evaluates to True
+				  > 2 !== 2 // Evaluates to False
+	-other operators:
+		-Syntax: ">", "<", ">=", "<=" greater than, less than, greater than or equal to, less than or equal to operators
+	-"And" logical operator
+		-Syntax: > && // This is an "and" operator
+	-"Or" logical operator
+		-Syntax: > || // This is an "or" operator
+	-If-statements
+		-If (// Check condition here) {
+			// Condition to run if satisfied
+			} // This is the basic structure of the IF-THEN statement
+		-If (// Check condition here) {
+			// Condition to run if satisfied
+			} ELSE {
+			  // Condition to run if satisfied
+			} // This is the basic structure of the IF-ELSE statement
+		-If (// Check condition here) {
+			// Condition to run if satisfied
+			} ELSE IF {
+			  // Condition1 to run if satisfied
+			} ELSE {
+			  // Condition2 to run if satisfied
+			} // This is the basic structure of the IF-ELSE-IF statement
+			-notice that this sequence is operated in order
+		-these statements can also be chained/nested
+	-Switch-Statements
+		-uses "case" (as a state of operation). Operates as multiple If-Else statements, but rather than checking each condition, it goes to the specific case that is passed and matched
+		-case uses the strict equality evaluator (===)
+		-i.e. > var val = 2;
+			  > var answer = "";
+			  > switch(val) {
+					case 1:
+						answer = "alpha";
+						break; // Means we are at the end of the case statement (avoids evaluating the rest of the switch statement)
+					case 2:
+						answer = "beta"; // This is selected since val = 2 as the case match
+						break;
+					case 3:
+						answer = "gamma";
+						break;
+					case 4:
+						answer = "delta";
+						break;
+			    } // End of the switch statement
+		-Default option
+			-behaves like the ELSE statement where this is selected if nothing matches what's checked for each case in the switch() statement
+			-i.e. > var val = "a";
+				  > var answer = "";
+				  > switch(val) {
+						case 1:
+							answer = "alpha";
+							break; // Means we are at the end of the case statement (avoids evaluating the rest of the switch statement)
+						case 2:
+							answer = "beta";
+							break;
+						case 3:
+							answer = "gamma";
+							break;
+						case 4:
+							answer = "delta";
+							break;
+						default:
+							answer = "nothing passed the case-check";
+							break; / Still need the "breal" syntax
+					} // End of the switch statement
+		-If I want multiple inputs to give the same output, I can set up the cases in a way they are executed in order
+			-i.e. > var val = 1; // Note a value of 1, 2, or 3 will yield the same answer
+				  > var answer = "";
+				  > switch(val) {
+						case 1:
+						case 2:
+						case 3:
+							answer = "cases 1 to 3"; // This answer is returned
+							break;
+						case 4:
+						case 5:
+						case 6:
+							answer = "cases 4 to 6"
+							break;
+					} // End of the switch statement
+			-thus, the order of these cases matter (like ELSE-IF statements)
+			-sometimes switch-statements can be easier to write and understand compared to chained IF-ELSE statements
+	-Objects
+		-rather than use of indicies, this uses properties to access data
+		-this is like Dictionaries in Python (functionality of key-value pairs)
+			-meaning, instead of using a Switch() statement, you can use an object instead for 'lookups'
+		-Properties of the example object variable (ourDog):
+			> var ourDog = {
+				"name": "Camper",
+				"legs again": 4,
+				"tails": 1,
+				"friends": ["everything!"]
+			  }; // Syntax is > Object = {"Property": "Value"}
+		-Properties can have any data type
+		-There are 2 ways to access properties of an object
+			-Dot Notation
+				-i.e. > ourDog.name; // This returns "Camper"
+			-Bracket Notation
+				-required if the name has a space in it
+				-i.e. > ourDog["legs again"]; // This returns "legs again", can also use 'single quotes'
+				-you can also use variables to access object properties
+					-i.e. > var num = 7; // Used to access the object properties
+						  > var testObj = {
+								7: "name",
+								8: "unique"
+							};
+						  > var answer = testObj[num]; // This returns answer = "name"
+		-Updating object properties
+			-using the same access notations, you can assign it a value
+				i.e. ourDog.name = "Happy Camper"; // This updates the "name" property of ourDog from "Camper" to "Happy Camper"
+		-Adding properties to objects
+			-you can add properties to an object using Dot and Bracket Notations
+				> var ourDog = {
+					"name": "Camper",
+					"legs": 4,
+					"tails": 1,
+					"friends": ["everything!"]
+				  };
+				> ourDog.bark = "bow-wow"; // Adds the "bark" property to ourDog
+				> // You can also use Brackets > ourDog['bark'] = "bow-wow";
+		-Deleting properties from objects
+			-i.e. // Delete the "bark" property we just created
+				> delete ourDog.bark;
+		-Testing objects for specific properties
+			-this is useful when you need to see if a property exists for that particular object
+			-Syntax is the hasOwnProperty(Argument) appended to the object via dot notation
+			-i.e. function checkObj(checkProp) {
+					  if (myDog.hasOwnProperty(checkProp)) {
+						return myDog[checkProp]
+		-manipulating multiple objects is very important since this now relates to how JSON works
+		-you can chain together objects inside other objects, and access them with chained dot notation or bracket notations
+			-i.e. > var myStorage = {
+						"car": {
+							"inside": {
+								"glove box": "maps,
+								"passenger seat": "crumbs"
+							},
+							"outside": {
+								"trunk": "jack"
+							}
+						}
+					};
+				  > var gloveBoxContents = myStorage.car.inside["glove box"]; // This includes both dot and bracket notation (brackets used because of the space in the "glove box" property)
+				  > // This returns gloveBoxContents = "maps"
+	-when assigning values in Javascript, the || operator can assign either value on the "OR" assignment to the variable
+		-i.e. > collection[id][prop] = collection[id][prop] || []; // This either assigns the object to iteself or creates an empty array (heavily based on what this code does before this line)
+	-Loops
+		-While Loops
+			-runs while something is true
+			-i.e. > var myArray = [];
+					var i = 0;
+					while (i < 5) {
+						myArray.push(i); // Appends the current iterated value of "i" to the array
+						i++;
+					} // The result when printed out is [0, 1, 2, 3, 4]
+		-For Loops
+			-Most common in Javascript
+			-is set up similar to C++ syntax
+				-first comes the initialization, then the condition, then the final expression (index counter)
+			-i.e. > var myArray = [];
+					for (var i = 0; i < 5; i++) {
+						myArray.push(i);
+					} // The result when printed out is [0, 1, 2, 3, 4]
+			-loops can increment by as much you want (not necessarily just i++)
+				-for example, let's iterate over even numbers only
+				> i.e. > var myArray = [];
+						for (var i = 0; i < 10; i += 2) {
+							myArray.push(i);
+						} // The result when printed out is [0, 2, 4, 6, 8]
+			-note, you can also decrement by any amount to iterate (such as using i = 10; i > 0; i -= 2, etc.)
+			-You can iterate through an array (rather than a specific number of iterations)
+				-i.e. > var myArray = [1, 2, 3];
+						for (var i = 3; i < myArray.length; i ++) {
+							myArray[i] = i;
+						}
+		-you can nest loops too
+		-Do-while Loops
+			-behaves like a While Loop, where it runs while a condition it met, but differs as it ALWAYS runs at least one time and then it will check the condition
+			-i.e. > var myArray = [];
+					var i = 10;
+					do {
+						myArray.push(i);
+						i++;
+					} while (i < 5) // It finds out that the condtion is now false and breaks out of the loop
+					console.log(i, myArray); // This will print out "11, [10]"
+					// With a normal While Loop, this will print out "10, []"
+	-Generating random values
+		> Math.random function(); // Already built into Javascript
+			-always generates a number between 0 and 1 [0, 1) noninclusive on 1
+		> Math.floor() function can be used to generate a whole number (integer)
+			-i.e. > var ranNumBetw0and19 = Math.floor(Math.random()*20; // The range of this value is between [0, 20) but cannot be 20, then is rounded down with the floor function to make the ramge between [0, 19] inclusive and an integer
+			-this function always needs to be scaled since the floor() function on the Math.random() function will always return 0 (since Math.random() always returns a decimal)
+		-you can also generate a random number within a specified range
+			-i.e. > function ourRandomRange(ourMin, ourMax) {
+						return Math.floor(Math.random() * (ourMax - ourMin + 1)) + ourMin;
+					}
+					ourRandomRange(1, 9); // This will return a random value between [1, 9] inclusve
+				-this works as the following:
+					> Math.random() gives > [0, 1)
+					> (ourMax - ourMin + 1) gives > some value that is >= 1 [1, inf]
+					> Together, (Math.random() * (ourMax - ourMin + 1)) gives > [0, inf) which translates to [0, one value higher than ourMin)
+					> Then, Math.floor() turns this into an integer
+						> Mathematically, it becomes [0, outMax - ourMin]
+					>Lastly, adding ourMin to both bounds of the interval means [0 + ourMin, ourMax - ourMin + ourMin]
+						> which becomes [ourMin, ourMax]
+				-this can be calulated for ranges to determine equations
+	-Converting from String to Integer
+		-Syntax: parseInt(str); // Converts the str string variable into an integer (if in integer form)
+		-if the string cannot be an integer, this returns NaN (Not a Number)
+		-this function can be used with a Radix (the second parameter in the parseInt() function)
+			-a Radix specifies the base number in the string (i.e. 2 = binary, 16 = Hexadecimal, 10 = base_10 or decimal, etc.)
+			-if passing in a binary number, this needs to be specified in the Radix parameter as "2" > base 10 is assumed by default
+			-i.e. > parseInt("10011", 2); // This is showing that we pass in the binary number and specified the Radix as "2" as the base
+	-Ternary Operator
+		-behaves like a one-line IF-ELSE statement
+		-Syntax: > // condition ? statement-if-true : statement-if-false;
+		-example:
+			> function checkEqual(a, b) {
+				return a === b ? true : false; // If a === b is true, this will return TRUE to the function, else it returns FALSE
+			-this behaves the same as:
+				> function checkEqual(a, b) {
+					if (a === b) {
+						return true;
+					}
+					else {
+						return false;
+					}
+				  }
+		-you can nest these operators within each other
+			-i.e. > function checkSign(num) {
+						return num > 0 ? "positive" : num < 0 ? "negative" : "zero"
+					} // This function passes a pos, neg, or zero through and returns the sign as a word
+					> // The first part is normal Ternary, but if num !> 0, then it runs the false condition which is another Ternary condition
+	-Difference between "var" and "let"
+		-"let" declares a variable but does not let you declare a variable twice
+			-this does not mean you cannot change the variable value, it just means it can't be declared twice
+		-i.e. > let catName = "Quincy";
+				let catName = "Beau"; // This line will throw an error
+		-i.e. for "var" > var catName = "Quincy";
+						  var catName = "Beau"; // This is fine
+		-i.e. reuse of variable > let catName = "Quincy";
+								  catName = "Beau"; // This is fine too
+		-Scope:
+			-"var" is declared globally, unless delcared in a function, then it's declared locally
+			-"let" is limited to the block statement (anything inside of "{}") or expression it was declared in
+				-helps with keeping variables only where they are declared
+	-The "use strict" string in Javascript
+		-lots of people use the "use strict"; string at the top of a Javascript file or top of a function to catch coding mistakes
+			-helps with things such as declaring a variable without "var", "let", or "const" will be detected
+	-CONST keyword
+		-declares a Read-Only variable
+		-has the same features as "let" (scope)
+		-only done when you know that you never want to re-assign a variable
+		-very common to use ALL-CAPS for declaring the variable
+			-i.e. > const SENTENCE = "some string"
+		-Exception
+			-when a variable is an array and declared as a "const", you cannot re-assign the array variable but you can re-assign each individual array element
+				-i.e. > const s = [5, 7, 2];
+						s = [2, 5, 7]; // This will error
+						// But the next 3 lines will be fine
+						s[0] = 2;
+						s[1] = 5;
+						s[2] = 7;
+	-Object Freeze
+		-Syntax: > Object.freeze(variable);
+			-since an object can still be changed if it's an object (like an array) that is accessed via an index, then the freeze allows the object not to change
+		-this is even more secure than "const" or "let" alone
+	-an Annonymous function is a function that does not have a name and is assigned to a variable
+		-you can turn it into an arrow function by the use of the arrow syntax
+			-i.e. > var magic = () => {
+						return new Date();
+					};
+				  > // This can also be done as
+				  > var magic = () => new Date(); // This does the same thing as above
+		-you can also pass in parameters into the arrow function
+			-i.e. > const myConcat = (array1, array2) => array1.concat(array2);
+			-if you have only one argument being passed into the array function, you don't need parenthesis
+		-Arrow functions are useful for higher order functions, such as functions that are passed in as arguments
+	-Checking integer
+		-check to see if a number is an integer using the isInteger() method
+	-Filter() method/function take in a function as an arguement (useful to use arrow function here) and passes an array of which filter specified)
+		-i.e. > const squareList = (arr) => {
+					const squaredIntegers = arr.filter(num => Number.isInteger(num) && num > 0);
+				} // Here, an arrow function is passed through the filter function
+	-Map() method/function take in a function as an arguement (useful to use arrow function here)
+		-i.e. > const squareList = (arr) => {
+					const squaredIntegers = arr.filter(num => Number.isInteger(num) && num > 0).map(x => x * x);
+					} // The "x" as the arguement here is iterating through each element it passes through in this object. the "x * x" is x^2 for a squaring functionality.
+	-Spread Operator
+		-this one is niche and is only used as an arguement to a function or in an array literal
+		-so, usually if you set an array variable equal to another array, they become the same array
+			-a change in one array will inflict changes in the other array
+			-to avoid this, you can use the spead operator to separate the items in the array value and put that spread into an array "[]" and assign it to the new array
+				-i.e. > const arr1 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY'];
+						let arr2;
+						(function() {
+							arr2 = [...arr1]; // This makes arr2 its own array with the contents from arr1 spread into it
+							arr1[0] = 'potato'
+						})(); // arr2 will be ['JAN', 'FEB', 'MAR', 'APR', 'MAY'] wihtout changing arr1, and arr1 will be ['potato', 'FEB', 'MAR', 'APR', 'MAY']
+	-Destructuring Assignment
+		-this syntax is used to neatly assign values from objects and put them into variables
+		-it's done by taking the field of values within an object and copying it into variables
+			-i.e. > // Old/inefficient way to do this
+					var voxel = {x: 3.6, y: 7.4, z: 6.54};
+					var x = voxel.x; // This returns x within the "voxel" object
+					var y = voxel.y; // This returns y within the "voxel" object
+					var z = voxel.z; // This returns z within the "voxel" object
+			-i.e. > // Destructuring syntax
+					var voxel = {x: 3.6, y: 7.4, z: 6.54};
+					const {x : a, y : b, z : c} = voxel;
+					// Thought of as "Get the field of 'x', 'y', and 'z' and copy them into 'a', 'b', and 'c' respectively"
+					// Thus, a = 3.6, b = 7.4, c = 6.54
+		-can be used for nested objects
+			-it is an iteration of the syntax
+			-i.e. > const LOCAL_FORCAST = {
+						today: {min: 72, max: 83},
+						tomorrow: {min: 73.3, max: 84.6}
+					};
+					function getMaxOfTmrw(forecast) {
+						"use strict";
+						const {tomorrow: {max: maxOfTomorrow}} = forecast; // This accesses the forecast object's value of "tomorrow" and then the value of "max" within "tomorrow" since it's nested
+						return maxOfTomorrow; // Assigned "84.6" to maxOfTomorrow
+		-can also be used for destructuring arrays
+			-you can use the "list" syntax and use empty space commas if you want to return specific indicies in the array
+				-this is because you cannot specify the index here - it only goes in order
+			-i.e. > const [z, x, , y] = [1, 2, 3, 4, 5, 6]; // This is destructured. The "3" is skipped with the empty comma space.
+					console.log(z, x, y); // This will return "1, 2, 4"
+		-you can use the Rest Operator inside the array to access certain data alone
+			-i.e. > const source = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+					function removeFirstTwo(list) {
+						const [ , , ...arr] = list; // This skips the first two elements "1, 2" and returns [3, ..., 10] inside of "arr" variable (as an array)
+						return arr;
+		-you can pass in an object into the function and use a syntax to only use what you need
+			-i.e. > const stats = {
+						max: 56.78,
+						standard_deviation: 4.34,
+						median: 34.54,
+						mode: 23.87,
+						min: -0.75,
+						average: 35.85
+					};
+					const half = (function() {
+						return function half({max, min}) {
+							return (max + min)/2.0; // Rather than "return (stats.max + stats.min)/2.0"
+						}; // The "max" and "min" properties of the "stats" object are only passed through since nothing else is needed
+					})(); // "stats" destructured to "max" and "min"
+					// This is common syntax for when making API calls/requests
+	-Create Strings using Template Literals
+		-used when making composite/complex strings
+		-Syntax: 'String ${variable} other character stuff here';
+			-starts/ends with a (') backtick character, folowwed by the string contents, and with (${variable}) format
+			-anything in the {} curly-brackets is Javascript
+		-this is nice for 3 reasons:
+			1. You can have several lines of code where the newline will be included in there automatically
+			2. You can add ('') single-quotation or ("") double-quotation marks without having to break the string
+			3. You can add variables within the string using the "${variable}" proper syntax
+	-Simple Fields
+		-using this, we can write concise object literal definitions (through functions)
+		-i.e. > // One way to do this
+				const createPerson = (name, age, gender) => {
+					return {
+						name: name,
+						age: age,
+						gender: gender
+					}; // Use of arrow function for this example
+				}; // Here, the Key:Value pair have the same names and are redundant here
+			  > // Simpler way to do this with object literal simple field
+				const createPerson = (name, age, gender) => ({name, age, gender});
+				// This does the same thing but is much simpler due to the redundancy
+	-Declarative Functions
+		-an object can contain a function
+		-this is very important for classes and Javascript
+		-the syntax is that it's like a function declaration but in an object (inside the {}) and no "function" keyword needed
+		-i.e. > const bicycle = {
+					gear: 2,
+					setGear(newGear) {
+						"use strict";
+						this.gear = newGear;
+					}
+				}; // Whatever is passed into "newGear" sets the "gear" property to that value via a function
+			  > bicycle.setGear(3); // This sets the gear property to "3" now. Behaves like a normal property.
+			  // Think of object.variable as a noun and the object.function() as a verb. The function does things. The variable property accesses things.
+	-Classes
+		-the "class" syntax replaces the object constructor creation
+			-i.e. > // What would have existed before (OLD)
+					var SpaceShuttle = function(targetPlanet) {
+						this.targetPlanet = targetPlanet; // Assigns the planet arguement into the targetPlanet property
+					}
+					var zeus = new SpaceShuttle('Jupiter'); // This line passes the planet as the arguement into the SpaceShuttle object-function
+					
+				  > // Class Structure
+					class SpaceShuttle {
+						constructor(targetPlanet){
+							this.targetPlanet = targetPlanet;
+						}
+					}
+					var zeus = new SpaceShuttle('Jupiter');
+					// So, rather than constructing the object assignment, we can classify the object to have the properties and functions needed to interact with a type of object
+			-i.e. > function makeClass() {
+						class Vegetable {
+							constructor(name){
+								this.name = name;
+							}
+						}
+						return Vegetable;
+					const Vegetable = makeClass(); // Sets the object-variable, "Vegetable", to to the function call
+					const carrot = new Vegetable('carrot'); // Makes a new object of class "Vegetable"
+	-Getters (Get) and Setters (Set) to control access to objects
+		-with a class object, you often want to obtain values from an object and set values to the object (setters and getters)
+		-Getter functions are meant to "get" (return) the object's private variable without the user directly accessing the private variable
+			-a private variable is a variable set when you contruct the object within a class
+				-private variables are denoted with a "_" before it (_privateVariable)
+		-Setter functions are meant to "set" (assign) a value the object's private variable without the user directly accessing the private variable
+			-similar access as the getter function
+			-the change consists of incoking calculations or overriding previous values
+		-let's see an example of a Thermostat class that has the getter and setter where it accepts temperature in Farenheit but the getter and setter deals with Celcius (so this will need to do the calculation within the class)
+			-i.e. > function makeClass() {
+						class Thermostat {
+							constructor(temp) {
+								this._temp = 5/9 * (temp - 32); // The "this" keyword means the variable is only accessible in this class
+							}
+							get temperature(){
+								return this._temp; // Returns the temperature in Celcius
+							}
+							set temperature(updatedTemp){
+								this._temp = updatedTemp; // Sets the temperature in Celcius
+							}
+						}
+						return Thermostat;
+					}
+					
+					const Thermostat = makeClass();
+					const thermos = new Thermostat(76); // The "new" keyword is used whenever you're instantiating a new object. the "76" gets passed into "temp" and used in the calculation from the constructor.
+					let temp = thermos.temperature; // This does not have a set of () parenthesis because it is accessed just like object properties. this line uses the getter and returns the Celcius temperature.
+					thermos.temperature = 26;
+					temp = thermos.temperature;
+	-Difference between Import and Require
+		-"Require" function used to work by importing functions and code from other files, now it is not needed
+		-Now, there is the "import" and "export" functions
+			-this allows you to import certain functions from files too
+			-this is done with 'import' and 'export' done together in separate files
+				-the function you want exported should include the "export" keyword before the function creation
+					-i.e. > // In the first file:
+							export const capitalizeString = str => str.toUpperCase()
+				-the function you want imported should be included in the file you want access to the function
+					-i.e. > // In the second file:
+							import {capitalizeString} from "./string_function" // This is the syntax: "import" keyword followed by ({}) curly brackets followed by "from" keyword followed by the path to the file where the function is located
+							// Note that the ("./") at the beginning of the string refers to the 'current directory'
+							const cap = capitalizeString("hello!");
+							console.log(cap); // This will return "HELLO!"
+		-Use 'export' to reuse a code block
+			-the sole purpose of this is because you want to use functions and variables in different files
+			-2 ways to export:
+				1. use the 'export' keyword at the beginning of declaration lines
+				2. reference the function/variable in ({}) curly brackets
+			-i.e. > const capitalizeString = (string) => {
+						return string.charAt(0).toUppercase() + string.slice(1); // This function just capitolizes the first character in the string
+					}
+					export {capitalizeString}; // Way #2 to export
+					export const foo = "bar"; // Way #1 to export
+					export const bar = "foo"; // Way #1 to export
+		-Use "*" to import everything from a file
+			-you can import individual things from a file, but you can also import everything in the file using the "*" star sign syntax
+			-it needs to follow the "import" keyword, and then you need to follow it up by creating an object to store everything in, followed by the directory of the file
+			-i.e. > import * as capitalizeString from "capitalize_strings";
+					// Syntax: import * Object from "Directory";
+		-Default Import/Export
+			-Export Fallback
+				-use of the keywords "export default"
+				-this is used when you want to export only one thing from a file
+				-i.e. > export default function subtract(x, y) {return x - y;} // This becomes the fallback (the one thing to export from the file)
+			-Import a default export
+				-behaves similar to the "Import" function/keyword, however, you do not need the "{}" curly brackets since it knows it's the default
+				-i.e. > // Let's assume we have a file named "math_functions"
+						import subtract from "math_functions"; // "{}" curly brackets would be needed IF this was NOT a default import (you don't need to change the import syntax since it know's what's happening)
+						subtract(7, 4); // Returns "3" if this function is "return arguement1 - arguement2;"
