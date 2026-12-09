@@ -1,0 +1,564 @@
+HTML Notes
+
+> HTML stands for Hypertext Markup Language
+> Need a code editor to get started
+	> i.e. VS Code, Sublime Text, Atom, or even Notepad++
+> You want a couple of extensions for the editor
+	> "Prettier"
+		> helps code look better with formatting
+	> "Live Server"
+		> allows the website you create to be launched inside of the development server
+> Browsers are used to view and test features of the website you create
+> What we learn here (video I followed: HTML Crash Course, by Mosh)
+	> The languages & tools used of web development
+	> Key concepts (eg URL, HTTP, DOM, etc.)
+	> How websites work
+	> Inspect network traffic using DevTools
+		> very important for data
+	> Basics of HTML & CSS
+	> Validating web pages
+	
+	> Elements used to display:
+		> Text
+		> Links
+		> Images
+		> Lists & Tables
+		> Semantic elements
+			> Container elements
+			> Structural elements
+> Every website has a front-end and a back-end
+	> Front-end is everything interactable with the user (all the visual aspects)
+	> Back end is the part that powers the front-end it's behind the scenes and is about storing data in databases and providing it to the front-end
+	> 3 Main categories in development:
+		> Front-end
+			> use of:
+				> HTML
+					> HMTL = Hypertext Markup Language
+					> building block for web pages
+				> CSS
+					> CSS = Cascading Stylesheet
+					> used for styling web pages
+				> JavaScript
+					> adds functionality to web pages
+		> Back-end
+		> Full-Stack
+
+> EXAMPLE:
+	> Let's say we want to build a website like Twitter. For each tweet we want to have a layout, so first we use html to define all the building blocks of this layout.
+Building blocks: an image, some text indicating the user's twitter handle, another block of text containing the message, and three icons for commenting, retweeting, and liking the tweet.
+We use html to add these building blocks to our web page. Then we use css to give it visual effects. Example, with css we can make the font bold. We can make our image round. We can add some padding.
+We can change the color of the icons and define their look when we hover over them. So CSS is all about aesthetics or visual effects. With css we can also create beautiful animations.
+Most web pages are interactive they respond to our actions like clicks and scrolls. This is where javascript comes in. With javascript, we can add functionality or behavior to our web pages.
+Example, we can like your tweet. So javascript is a programming language while html and css are not, meaning we cannot use them to tell computers what to do.
+We use them to define the building blocks of our web pages and style them. Every webpage is built with these three languages.
+
+> Framworks/Libraries Tools
+	> comes with code useful for the development and makes development faster
+	> Popular frameworks:
+		> React
+			> technically it's just a library
+			> most popular
+		> Angular
+		> Vue
+> Version Control Systems
+	> Useful to track history and collabrate
+	> Types of systems:
+		> Git
+			> most popular (~70% of companies use this one)
+		> Subversion (SVN)
+		> Mercurial
+> How the Web Works
+	> URL
+		> URL = Uniform Resource Location
+		> Resources can be:
+			> Web pages (HTML documents)
+			> Images
+			> Video files
+			> Fonts
+			> etc.
+		> 2 Parts to this
+			> Browser
+				> aka "Client"
+			> (Web) Server
+				> Computers that host the target website
+			> This is the Client-Server model where the client requests the service and the server provides the service. Client sends message, Server recieves message, Server send message back to Client.
+				> The first message is called an HTTP request and the second message is called an HTTP response (2 message every time)
+			> This is formatted by a protocol called
+				> "HTTP" = Hypertext Transfer Protocol
+				> "HTTPS" (HTTP + Encryption)
+				> Example of HTTP message
+					> Request from client:
+						> GET /index.html HTTP/1.1
+						  Host: www.codewithmosh.com
+						  Accept-Language: en-us
+						> The Get is the request for file "index.html" ("index.html" is usually the homepage of websites) using version 1.1 of HTTP, client can accept the en-us language from the last line
+					> Response from server:
+						> HTTP/1.1 200 OK
+						  Date: 1 Jan 2021 09:00
+						  Content-Type: text/html
+						  
+						  <!DOCTYPE html>
+						  <html>
+						  ...
+						  </html>
+						> Includes the version of HTTP followed by the status code ("200" means "OK"), date-time included, content the server sends back, followed by the HTML code
+			> As the browser reads the HTML document, it constructs a DOM (Document Object Model)
+				> Represents the objects/elements in the document (paragraphs, images, links, etc.)
+			> As the browser is reading this HTML document that is returned from the server, it discovers references to other resources in this document like images fonts and other stuff.
+Each of these resources has an address or a url, so for each resource the browser sends a separate HTTP request to the server to fetch that resource. Many are sent in parallel (for quickness).
+Once the browser has all the necessary resources it will render (display) the HTML document.
+> Inspecting HTTP Requests and Responses
+	> In Google, we can access DevTools
+		> On Windows, go to "Customize and control Google Chrome" (the 3 dots at the top-right) > "More tools" > "<> Developer tools"
+			> Can also use keybind "CTRL + SHIFT + I"
+		> Tabs: Elements, Console, Sources, Network, Performance, Memory, Application, Security, Lighthouse, Recorder
+			> Can be docked
+		> Network
+			> You can see the number of requests, the size of the data transfered over the network, time it took get get the response
+				> Clicking on a response shows more details about it such as:
+					> Under "Headers"
+						> remote address, URL, method, status code, content-type, date of req.
+					> Under "Preview"
+						> You get a visual of the document that was returned
+			> You can filter the request list
+				> Types: XHR, JS, CSS, Img, Media, Font, Doc, WS, Manifest, etc.
+> HTML Basics
+	> We need to tell the browser that it is an HTML document by typing <!DOCTYPE html>
+		> this is Doc-Type declaration
+	> HTML is not a case-sensitive language
+		> But, we type everything in lowercase, with exceptions
+	> HTML element defines the structure of the webpage
+		> <html></html>
+			> the left-hand "<html>" is called the "opening tag"
+			> the right-hand "</html>" is called the "closing tag"
+			> most have this but some do not
+			> everything else for HTML goes in between these elements (so usually it's separated on two lines since everything is not written on one line
+		> the structure becomes:
+			> <html>
+				... stuff in between
+			  </html>
+	> In-between the HTML elements, you can add (other elements such as) "head", "body", and "title" elements
+		> example: (together)
+			<html>
+			<head></head>
+			<body></body>
+			</html>
+		> example: (true format - separate)
+			<html>
+				<head>
+					... stuff
+				</head>
+				<body>
+					... stuff
+				</body>
+			</html>
+		> The "head" element gives browser info about a page 
+			> example:
+			<html>
+				<head>
+					<title>Whatever you want this to be</title>
+				</head>
+				<body>
+					... stuff
+				</body>
+			</html>
+			> The title of the "head" element is the name for the tab
+			> Where the website is located at first is on the local computer (127.0.0.1 is the typical address)
+				> This is followed by a ":" and a number which is the port number on which the server is listening, followed by a "/" and the name of the html file
+				> example:
+					127.0.0.1:5500/index.html
+			> Inside the "body" element is where other elements will appear on the page (such as an image, some text, etc.)
+	> You can open the Live Server application to see your website in real-time
+	> Some elements don't have a closing tag but only have an opening tag (i.e. the image element cannot have any child elements)
+		> Elements that have an open and close tag can contain elements inside it, otherwise they just have open tags
+		> example:
+			<html>
+				<head>
+					<title>Whatever you want this to be</title>
+				</head>
+				<body>
+					<img src="" alt="">
+				</body>
+			</html>
+			> Notice no closing tag for "img". There are also two atributes for "img": "src" and "alt"
+				> "src" specifies the Path for the image
+					> Use, for example, <img src="C:\Users\dascaed\OneDrive - Caterpillar\Pictures\Camera Roll\3840x2160-joshua-kettle-mHm1ASYNC0I-unsplash.jpg">
+					> If the source is in the same directory, you can just use what comes after the main directory of the HTML and Pictures folders
+				>"alt" is short for "Alternative Text"
+					> This is used for the browser to display a text if the image cannot be displayed
+		> Let's also look at a text element
+			> example:
+				<html>
+					<head>
+						<title>Whatever you want this to be</title>
+					</head>
+					<body>
+						<img src="C:\Users\dascaed\OneDrive - Caterpillar\Pictures\Camera Roll\3840x2160-joshua-kettle-mHm1ASYNC0I-unsplash.jpg">
+						<p>
+							Start of the Paragraph!
+						</p>
+						<p>Other way to put text in this thing</p>
+					</body>
+				</html>
+			> "<p></p>" is the paragraph element
+> CSS Basics
+	> CSS helps improve the look and feel of the page
+	> Inside the "<style></style>" element, this is where the CSS rules go
+		> example:
+			<html>
+				<head>
+					<title>Whatever you want this to be</title>
+					<style>
+						img {
+							width: 750px;
+							border-radius: 75px;
+							float: left;
+							margin-right: 10px;
+						}
+						p {
+							font-weight: bold;
+						}
+					</style>
+				</head>
+				<body>
+					<img src="C:\Users\dascaed\OneDrive - Caterpillar\Pictures\Camera Roll\3840x2160-joshua-kettle-mHm1ASYNC0I-unsplash.jpg">
+					<p>
+						Start of the Paragraph!
+					</p>
+					<p>Other way to put text in this thing</p>
+				</body>
+			</html>
+		> Use of "img" to reference the image element followed by curly-brackets to include CSS declarations inside of it. Each declaration contains a property and a value.
+			> "width: 750px;" in this example, and it needs to be ended with a ";" just like in C++.
+			> "border-radius: 75px;" here turns an image circular - or rounds the edges depending on the value
+				> Trick: setting "border-radius" to (1/2)*width will make the image circular (this is also where JavaScript can be useful)
+			> "float: left;" will put the image element to the left side of the text element
+			> "margin-right: 10px;" adds space between the image and text elements by 10 pixels on the right side
+			> "p {font-weight: bold;}"
+				> You can bold text elements by accessing the element and using a child property/tag
+				> This here bolds the paragraph
+				> But, if I want to apply this separately to certain paragraphs, I need to set a class ("Classification") to separate paragraphs.
+					> example:
+						<!DOCTYPE html>
+						<html lang="en">
+							<head>
+								<title>Whatever you want this to be</title>
+								<style>
+									img {
+										width: 750px;
+										border-radius: 75px;
+										float: left;
+										margin-right: 10px;
+									}
+									p.bolded {
+										font-weight: bold;
+									}
+								</style>
+							</head>
+							<body>
+								<img src="C:\Users\dascaed\OneDrive - Caterpillar\Pictures\Camera Roll\3840x2160-joshua-kettle-mHm1ASYNC0I-unsplash.jpg">
+								<p class="bolded">
+									Start of the Paragraph!
+								</p>
+								<p>Other way to put text in this thing</p>
+							</body>
+						</html>
+					> Changed to "p.bolded {font-weight: bold;}" so that the "bolded" class applies to all paragraphs with the "bolded" class
+					> "<p class="bolded">Start of the Paragraph!</p>" is now a paragraph that has the property of being bolded via the "bolded" class
+					> You can apply classes to distinguish elements
+					> Adding "<html lang="en">" tells the search engine which language is being used
+	> You can see that CSS and HTML have different syntax than each other
+		> HTML as the framework uses "<element>content</element>"
+		> CSS as the styler uses element "{CSS rules;}"
+> Formatting Code:
+	> Browsers do not care how code is formatted (you can put everything in one line if you want)
+		> Does not care about whitespaces or new lines
+	> It's important for Readability
+	> This is where the "Prettier" plugin comes in handy
+	> Prettier
+		> Allows consistent formatting of code
+		> Needs to be installed separately
+			> In VS Code, the plugin can be configured to automatically format the HTML and CSS code > go to Preferences > Settings > search "format on save" and enable it
+> Inspecting Pages Using DevTools
+	> DOM (Document Object Model)
+		> When the browser reads the HTML document that is returned from the server, it constructs a document object model
+		> People use LiveServer and DevTools to edit websites lives to get it exactly how you want it
+	> You can use Chrome's DevTools feature for inspecting
+		> Note, the "div id=..." stuff is made from the LiveServer system, so it's not code I worry about at this point
+	> When you click an element, you can see the Styles applied to the element
+		> example:
+			img {
+				width: 750px;
+				border-radius: 75px;
+				float: left;
+				margin-right: 10px;
+			}
+			> These are all elements we made in our example and can see this when inspected
+		> You can enable or disable certain styles (checkbox)
+		> You can change it's values (incremental via arrow keys or typing in numbers)
+> Validating Web Pages
+	> Validators are used to identify potential errors in code
+		> Since typos or syntax issues may not appear very easily
+	> Use validator.w3.org
+		> This is a standard markup validation service (HMTL)
+	> There are 3 methods to validate an HTML markup (validator.w3.org):
+		> URL
+			> If live on the internet
+		> File Upload
+			> Uploading the HTML file
+			> More for local IPs and offline websites
+		> Direct Input
+	> CSS uses the validator: jigsaw.w3.or/css-validator/
+		> Same interface as validator.w3.org but is for CSS code
+		> 3 methods: URL, File Upload, Direct Input
+		> It's important to note that when code gets more complicated, it's better to separate the CSS code in a separate file from the HTML file
+
+
+> The Head section
+	> We use the head section to give browsers and search engines information about the web page
+	> Trick (in VS Studio or any other compile applications):
+		> If you press "!" (exclamation mark) and press tab we get a basic html Boilerplate - which means a basic HTML template
+			> It comes with the:
+				> "<!DOCTYPE html>" declaration
+				> The HTML element with a language attribute
+				> The "<head>" section (more details in this section of the notes) and elements
+				> An empty "<body>" section
+	> In the "head" section, there are some "meta"-elements that give info about the web page
+		> "<meta charset="UTF-8">"
+			> This is used to define a character set
+				> A "character set" element is a mapping of a value to a particular character (since computers only reads numbers, not characters)
+					> ASCII (American Standard Code for Information Interchange)
+						> The first standard used. Only represents characters in English language, so it's limited.
+					> UTF-8 (Unicode Transformation Format, 8-bit)
+						> Can represent almost every character in the world
+						> It's scope encapsulates the ASCII scope, Latin characters, Asian characters, and emojis/less common characters
+			> So UTF-8 is the character set used by default in the HTML Boilerplate (template)
+		> "<meta name="viewport" content="width=device-width, initial-scale=1.0">"
+			> This configures the "viewport" element
+				> This is the visible area of the webpage
+				> This changes based on device, such as desktop, phone, tablet, etc., and can also change by changing the size of the browser
+			> "width=device-width" is the width of the device (useful when the window changes size)
+			> "initial-scale=1.0" is the zoom factor
+			> So, this element is important so the web pages look good on all devices
+			> Every webpage should have these 2 elements
+		> There are also other meta elements
+			> examples of others:
+				> compat
+				> desc
+					> "<meta name="description" content="A description for this page: what we type here will appear on Google or other search engines when someone searches for a website">"
+				> edge
+				> kw
+					> "<meta name="keywords" content="HTML, CSS">"
+					> For defining keywords on a web page
+					> example: "HTML", "CSS"
+				> redirect
+> Text
+	> "<p></p>" for "paragraph" element
+	> "<em></em>" for "emphasis" element
+		> Useful when you want to stress emphasis on the content it surrounds
+		> By default, browsers display "emphasized" content in "italic"
+		> But, anything to do qith styling should be done in CSS
+		> You can change the default to do other things within the CSS section of code
+			> example:
+				> <style>
+					  em {
+						  color: red;
+						  font-style: normal;
+					  }
+				  </style>
+	> "<i></i>" for "italic" element (not used usually)
+		> Just like the default emphasis element
+		> But this is considered "depricated" since HTML is not used for styling content, that's CSS's job
+	> "<strong></strong>" for "strong importance, seriousness, or urgency of its contents" element
+		> Similar to the emphasis element > depends on the content
+		> By default, browsers display "strong" content as "bold"
+	> "<b></b>" for "bold" element (not used usually)
+		> But, again, this is considered "depricated"
+> With the command pallet (in VSA Studio code), we can execute commands, such as wrapping content with an element rather than typing it all out
+	> example: "Emmet: Wrap with Abbreviation" to wrap content with an element
+> Headings
+	> In HTML, we have six heading elements:
+		> "<h1></h1>"
+			> Largest header element (the most important heading)
+		> "<h2></h2>"
+		> "<h3></h3>"
+		> "<h4></h4>"
+		> "<h5></h5>"
+		> "<h6></h6>"
+			> Smallest header element (the least important heading)
+			
+		> To see an example, copy this:
+<h1>Heading 1</h1>
+<h2>Heading 2</h2>
+<h3>Heading 3</h3>
+<h4>Heading 4</h4>
+<h5>Heading 5</h5>
+<h6>Heading 6</h6>
+	
+		> Note, do not select these headings strictly for their size (this is a common mistake). They can always be changed with CSS code. Rather, use it in order to follow hierarchy.
+		> You can have multiple headings of the same level, however, this can confuse search engines
+			> So, every page should have a single heading level respectively
+			> An example of this being ok is something like this:
+				<h1>Heading 1</h1>
+				<h2>HTML</h2>
+				<p>HTML tutorial</p>
+				<h3>Code</h3>
+				<h3>Exercise</h3>
+				<h2>CSS</h2>
+				<p>CSS tutorial</p>
+				
+				> If h2 for HTML has 2 more subsections, this would consist of h3 for both sections (i.e. "Code" and "Exercise")
+		> You should not jump headings either (don't go from h1 to h4)
+> Entities
+	> Displaying special characters in HTML
+	> HTML entities starts with an "&" (ampersand) and ends with a ";" (semi-colon)
+		> In-between these 2 characters, we type a few characters that determine the type of the HTML entity
+		> examples:
+			> "&lt;"
+				> The "lt" short for "less-than" (which is "<" this symbol)
+			> "&gt;"
+				> The "gt" short for "greater-than" (which is ">" this symbol)
+			> Together, this can be used for sy=urrounding the "HTML" text if we want the angle-brackets displayed and not as an element
+				> "<p>I love &lt;HTML&gt;!</p>"
+					> This will display "I love <HTML>!"
+			> "&copy;"
+				> This is the "©" (copyright) character
+			> "&Hat;"
+				> This is the "^" (up-carrot or hat) character
+			> "&commat;"
+				> This is the "@" (at) character
+			> "&cent;"
+				> This is the "¢" (cent) character
+	> There are so many entities, you can pull/see which characters you want by going to "dev.w3.org" (charref section) for reference to all the characters
+	> To create a string of "dummy text", you can type (in VS code) "lorem" followed by the number of words you want to generate
+		> example:
+			> "<p>lorem50</p>" which will generate 50 Latin words > "Lorem ipsum dolor sit amet..."
+	> &nbsp;
+		> This is short for "non-breaking space"
+		> It is used to make sure text that is adjacent to it always stays together even if there's a new line break
+> Hyperlinks
+	> Webpages usually have links to other webpages/websites
+	> Difference between a "link" and a "hyperlink"
+		> Link: an address (URL) , location of the target page
+		> Hyperlink: the element that the user can click on to navigate to that target page
+	> To do this, use the "<a href="">Link name here</a>"
+		> This is the "anchor" element
+		> Contains "href" which stands for "hypertext reference" (meaning, URL or a link)
+		> "Link name here" will be the name you assign to the hypertext link
+		> Instead of text, you can also use an image element for the hypertext URL
+	> You can use an "Absolute" or a "Relative" URL
+		> Relative URL
+			> Starts from the current page
+			> For pages in the same directory
+				> Direct access, example:
+					> "<a href="about.html">Link name here</a>"
+					> Here, the "about.html" file is located in the main/same folder
+			> For pages in a different directory/folder
+				> Searches for the HTML file relative to the current folder the accessing file is located
+				> example (text):
+					"<a href="company/about.html">Link name here</a>"
+					> Here, the "about.html" file is located in the "company" folder
+				> example (image):
+					<a href="company/about.html">
+						<img src="C:\Users\dascaed\Pictures\ThisPicture" alt="Uh-Oh">
+					</a>
+					> Here, the "about.html" file is located in the "company" folder, and this time the hypertext link is associated with an image
+					> The mouse icon will change to a hand to show that the image is clickable
+			> To go back out by one directory, use "../" for the reference
+				> example:
+					<a href="../index.html">Link name here</a>
+				> To go multiple levels up, repeat the syntax
+					<a href="../../../index.html">Link name here</a>
+						> This goes up by 3 levels
+						> Since this looks messy, it's better to use an "Absolute URL" here
+		> Absolute URL
+			> Starts from the root of the website
+				> You should have access to everything here, you just need to include the entire path
+			> example:
+				<a href="/index.html">Home Page</a>
+					> Note: "index.html" is the typical name for the homepage of a website
+	> You can link HTML documents, images, PDFs, PowerPoints, etc.
+	> You can prompt users to download files by using the download attribute to the anchor element
+		> example:
+			<html>
+				<body>
+					<a href="C:\Users\dascaed\OneDrive - Caterpillar\Pictures\Camera Roll\3840x2160-joshua-kettle-mHm1ASYNC0I-unsplash.jpg" download>
+						Link
+					</a>
+				</body>
+			</html>
+		> In this example, the download does not have a value, so there is no 'download=""' structure
+			> the link will no longer open up directly, but rather it's prompted to download
+	> Every element on a page can have a unique identifier (like an ID)
+		> use of the "id" attribute which defines what's called a "fragment" (a place on the page)
+		> example:
+			<a href="#section-css">CSS</a>
+			<h2 id="section-css">CSS</h2>
+			<p>
+				Lorem200
+			</p>
+			
+			> The href is now specifically identified (id="") so we know what's addressed
+				> The "id" is "section-css"
+					> The id is accessed by using the "#" (pound) sign first
+				> The name to appear as the link is "CSS"
+			> "Lorem200" will generate 200 Latin words inside of header #2
+			> This example shows how you can jump to parts of the same page (Note: this is not for jumping between pages)
+	> You can also make links that help you jump to the top of a section (page)
+		> It's done by using another anchor element with an empty fragment reference
+			> example:
+				<a href="#">Jump to Top</a>
+				> The "#" (pound) here is an empty fragment and allows the reference to be at the top of the page
+	> Linking to external websites
+		> You have to use an Absolute URL since the HTML to external websites are not local to your own files
+			> Rather than starting at the root of our website (the "/" would start a root in reference), you have to access a protocol ("https://" for example)
+		> example:
+			<a href="https://google.com">Google</a>
+	> Opening in a new browser/tab
+		> Within the anchor, set the target attribute to "_blank"
+		> example:
+			<a href="https://google.com" target="_blank">Google</a>
+			> Right-click will perform this
+	> Linking to Emails
+		> Within the anchor, include the "mailto:" text - followed by an email to have the email auto-populate - for href
+		> example:
+			<a href="mailto:someemailexample@gmail.com">Email</a>
+			> Right-click will perform this
+> Images
+	> Note: unsplash.com is a good place to grab useable and free images
+	> The "src" attribute
+		> Grabs the image file from a specified location
+	> The "alt" attribute
+		> Not required, but is best practice to provide a textual description of an image
+		> Why is it used?
+			> For visually-impared people who needs a screen reader to read aloud to them
+				> This means that there needs to be a good description of the image as if describing it to someone who cannot see it
+			> Helps search engines read this text and understand what we're providing here
+			> If the image cannot be loaded for some reason, the alternative text is shown
+				> This may happen during network connectivity issues
+		> example:
+			<img src="images/coffee.jpg" alt="A coffee mug on a table">
+	> Sizing Images
+		> Use of CSS and the "style" element
+		> Usually for the image, we want to apply a class to this element and then define rules for that class
+			> The example here will not show this
+		> We can fit objects using a property called "object-fit"
+			> "cover" is usually used as the value so that the image 'covers' it's containing box
+				> Conceptually, there's a box around each element in an HTML document
+			> This basically crops the image to fit it in the space (box) we want it to fit within
+			> "scale" is another good value if you want to retain the entire image but resize to fit
+			> example:
+				<style>
+					img {
+						width: 200px;
+						height: 200px;
+						object-fit: cover;
+					}
+				</style>
+	> You can always play around with things to see how they work (especially using the inspect tool on Chrome)
+
+> There are more to learn, but these are the basics
+
+> Comments
+	> Syntax:
+		<!-- This is a comment -->
